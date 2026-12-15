@@ -1,0 +1,9 @@
+numpy
+Pillow
+pycocotools==2.0.11
+transformers==5.24.1
+ultralytics==8.4.239
+pandas
+scipy
+matplotlib
+statsmodels

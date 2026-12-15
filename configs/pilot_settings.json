@@ -1,0 +1,55 @@
+{
+  "seed": 42,
+  "split": "train",
+  "image_ids": [
+    25,
+    27,
+    30,
+    32,
+    89,
+    95,
+    104,
+    114,
+    142,
+    223,
+    228,
+    238,
+    250,
+    281,
+    432,
+    517,
+    558,
+    574,
+    604,
+    616
+  ],
+  "calibration_ids": [
+    122,
+    26,
+    295,
+    263,
+    240
+  ],
+  "sam3": {
+    "model": "facebook/sam3",
+    "threshold": 0.5,
+    "mask_threshold": 0.5,
+    "dtype": "float32",
+    "attn": "eager"
+  },
+  "dino_sam21": {
+    "detector": "IDEA-Research/grounding-dino-base",
+    "segmenter": "facebook/sam2.1-hiera-large",
+    "threshold": 0.25,
+    "text_threshold": 0.25,
+    "mask_threshold": 0,
+    "multimask_output": false
+  },
+  "yoloe": {
+    "weights": "yoloe-26l-seg.pt",
+    "imgsz": 960,
+    "conf": 0.01,
+    "retina_masks": true,
+    "ultralytics": "8.4.239"
+  }
+}

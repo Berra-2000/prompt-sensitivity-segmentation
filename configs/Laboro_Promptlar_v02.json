@@ -1,0 +1,221 @@
+{
+  "version": "0.2-draft",
+  "language": "en",
+  "one_prompt_per_call": true,
+  "groups": {
+    "all_annotated_tomatoes": {
+      "P1": "tomato",
+      "P2": "tomatoes",
+      "P3": "tomato fruit",
+      "P4": "tomato fruits",
+      "P5": "all tomatoes",
+      "P6": "all tomato fruits",
+      "P7": "tomatoes in the image",
+      "P8": "tomato fruits in the image",
+      "P9": "all tomatoes in the image",
+      "P10": "all tomato fruits in the image",
+      "P11": "a photo of tomatoes",
+      "P12": "a photo of tomato fruits",
+      "P13": "the tomatoes",
+      "P14": "the tomato fruits",
+      "P15": "all the tomatoes",
+      "P16": "all the tomato fruits"
+    },
+    "optional_targeted": {
+      "R1": {
+        "text": "green tomatoes",
+        "categories": [
+          "b_green",
+          "l_green"
+        ]
+      },
+      "R2": {
+        "text": "fully ripe tomatoes",
+        "categories": [
+          "b_fully_ripened",
+          "l_fully_ripened"
+        ]
+      },
+      "R3": {
+        "text": "half-ripe tomatoes",
+        "categories": [
+          "b_half_ripened",
+          "l_half_ripened"
+        ]
+      }
+    }
+  },
+  "primary_delta": [
+    "P5",
+    "P2"
+  ],
+  "paired_contrasts_first_minus_second": {
+    "all": [
+      [
+        "P5",
+        "P2"
+      ],
+      [
+        "P6",
+        "P4"
+      ],
+      [
+        "P9",
+        "P7"
+      ],
+      [
+        "P10",
+        "P8"
+      ],
+      [
+        "P15",
+        "P13"
+      ],
+      [
+        "P16",
+        "P14"
+      ]
+    ],
+    "plural": [
+      [
+        "P2",
+        "P1"
+      ],
+      [
+        "P4",
+        "P3"
+      ]
+    ],
+    "photo": [
+      [
+        "P11",
+        "P2"
+      ],
+      [
+        "P12",
+        "P4"
+      ]
+    ],
+    "the": [
+      [
+        "P13",
+        "P2"
+      ],
+      [
+        "P14",
+        "P4"
+      ],
+      [
+        "P15",
+        "P5"
+      ],
+      [
+        "P16",
+        "P6"
+      ]
+    ],
+    "image": [
+      [
+        "P7",
+        "P2"
+      ],
+      [
+        "P8",
+        "P4"
+      ],
+      [
+        "P9",
+        "P5"
+      ],
+      [
+        "P10",
+        "P6"
+      ]
+    ],
+    "fruit_phrase": [
+      [
+        "P4",
+        "P2"
+      ],
+      [
+        "P6",
+        "P5"
+      ],
+      [
+        "P8",
+        "P7"
+      ],
+      [
+        "P10",
+        "P9"
+      ],
+      [
+        "P14",
+        "P13"
+      ],
+      [
+        "P16",
+        "P15"
+      ]
+    ]
+  },
+  "splits": {
+    "train": 643,
+    "test": 161
+  },
+  "pilot_reference_settings": {
+    "seed": 42,
+    "split": "train",
+    "image_ids": [
+      25,
+      27,
+      30,
+      32,
+      89,
+      95,
+      104,
+      114,
+      142,
+      223,
+      228,
+      238,
+      250,
+      281,
+      432,
+      517,
+      558,
+      574,
+      604,
+      616
+    ],
+    "calibration_ids": [
+      122,
+      26,
+      295,
+      263,
+      240
+    ],
+    "sam3": {
+      "model": "facebook/sam3",
+      "threshold": 0.5,
+      "mask_threshold": 0.5,
+      "dtype": "float32",
+      "attn": "eager"
+    },
+    "dino_sam21": {
+      "detector": "IDEA-Research/grounding-dino-base",
+      "segmenter": "facebook/sam2.1-hiera-large",
+      "threshold": 0.25,
+      "text_threshold": 0.25,
+      "mask_threshold": 0,
+      "multimask_output": false
+    },
+    "yoloe": {
+      "weights": "yoloe-26l-seg.pt",
+      "imgsz": 960,
+      "conf": 0.01,
+      "retina_masks": true,
+      "ultralytics": "8.4.239"
+    }
+  }
+}

@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+.env*
+*.pt
+*.pth
+*.safetensors
+*.zip
+data/
+runs/
+outputs/
+results/main/*
+!results/main/.gitkeep
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.venv/
